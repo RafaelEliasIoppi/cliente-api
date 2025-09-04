@@ -1,3 +1,5 @@
 /workspaces/cliente-api/src/main/java/com/rafael/clienteapi/TransacaoClient.java
+/workspaces/cliente-api/src/main/java/com/rafael/clienteapi/TransacaoController.java
 /workspaces/cliente-api/src/main/java/com/rafael/clienteapi/EstatisticasResponseDTO.java
 /workspaces/cliente-api/src/main/java/com/rafael/clienteapi/TransacaoRequestDTO.java
+/workspaces/cliente-api/src/main/java/com/rafael/clienteapi/ClienteApiApplication.java

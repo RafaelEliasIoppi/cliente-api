@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Transações</title>
+    <style>
+        body { font-family: Arial, sans-serif; margin: 20px; }
+        label { display: inline-block; width: 150px; margin-top: 10px; }
+        input { margin-bottom: 10px; }
+        hr { margin: 30px 0; }
+    </style>
+</head>
+<body>
+    <h2>Adicionar Transação</h2>
+
+    <!-- Mensagem de sucesso -->
+    <div th:if="${mensagem != null}">
+        <p style="color: green;" th:text="${mensagem}"></p>
+    </div>
+
+    <!-- Formulário de transação -->
+    <form th:action="@{/enviar}" th:object="${transacao}" method="post">
+        <label>Valor:</label>
+        <input type="number" th:field="*{valor}" required><br>
+
+        <label>Data:</label>
+        <input type="text" th:field="*{dataHora}" id="dataHora" placeholder="YYYY-MM-DDThh:mm:ss±hh:mm" required><br>
+
+        <button type="submit">Enviar</button>
+    </form>
+
+    <hr>
+
+    <h2>Consultar Estatísticas</h2>
+    <form th:action="@{/estatisticas}" method="get">
+        <label>Intervalo de Busca (segundos):</label>
+        <input type="number" name="intervaloBusca" value="60">
+        <button type="submit">Consultar</button>
+    </form>
+
+    <div th:if="${estatisticas != null}">
+        <h3>📊 Estatísticas</h3>
+        <p>Soma: <span th:text="${estatisticas.soma != null ? estatisticas.soma : '0.0'}"></span></p>
+        <p>Média: <span th:text="${estatisticas.media != null ? estatisticas.media : '0.0'}"></span></p>
+        <p>Máximo: <span th:text="${estatisticas.maximo != null ? estatisticas.maximo : '0.0'}"></span></p>
+        <p>Mínimo: <span th:text="${estatisticas.minimo != null ? estatisticas.minimo : '0.0'}"></span></p>
+        <p>Quantidade: <span th:text="${estatisticas.quantidade != null ? estatisticas.quantidade : '0'}"></span></p>
+    </div>
+
+    <!-- Script para preencher data atual -->
+   <script>
+    document.addEventListener("DOMContentLoaded", () => {
+        const now = new Date();
+
+        const year = now.getFullYear();
+        const month = String(now.getMonth() + 1).padStart(2, '0');
+        const day = String(now.getDate()).padStart(2, '0');
+        const hours = String(now.getHours()).padStart(2, '0');
+        const minutes = String(now.getMinutes()).padStart(2, '0');
+        const seconds = String(now.getSeconds()).padStart(2, '0');
+
+        const offsetMinutes = now.getTimezoneOffset();
+        const sign = offsetMinutes <= 0 ? "+" : "-";
+        const offsetHours = String(Math.floor(Math.abs(offsetMinutes) / 60)).padStart(2, '0');
+        const offsetStr = sign + offsetHours + ":00";
+
+        const localDateTime = `${year}-${month}-${day}T${hours}:${minutes}:${seconds}${offsetStr}`;
+        document.getElementById("dataHora").value = localDateTime;
+    });
+    </script>
+
+</body>
+</html>

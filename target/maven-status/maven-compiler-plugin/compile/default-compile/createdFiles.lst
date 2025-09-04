@@ -1,3 +1,5 @@
-com/rafael/clienteapi/EstatisticasResponseDTO.class
 com/rafael/clienteapi/TransacaoClient.class
+com/rafael/clienteapi/TransacaoController.class
+com/rafael/clienteapi/ClienteApiApplication.class
+com/rafael/clienteapi/EstatisticasResponseDTO.class
 com/rafael/clienteapi/TransacaoRequestDTO.class
